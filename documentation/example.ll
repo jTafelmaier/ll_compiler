@@ -2,7 +2,7 @@
 
 
 
-THREAD ANY Main
+START ANY Main
     | To "Test, Hello, World, 00"
     | Split ", "
     | Filter Isalphabetic
@@ -10,7 +10,7 @@ THREAD ANY Main
     | Getaverage
     | Log
 
-    THREAD LIST[INTEGER] Getaverage
+    START LIST[INTEGER] Getaverage
         | Length
         + countItems
         | To input
