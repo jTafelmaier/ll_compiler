@@ -31,6 +31,23 @@ def get_text_python_definition(
         list_dicts_arguments = dict_function \
             [m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS]
 
+        def get_text_function():
+
+            text_arguments = ",\n" \
+                .join(
+                    [
+                        text_input] \
+                    + list(
+                        map(
+                            get_text_expression,
+                            list_dicts_arguments)))
+
+            return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                + text_name_function \
+                + "(\n" \
+                + m_common_functions.get_text_indented_one_level(text_arguments) \
+                + ")"
+
         def get_text_datastructure_access():
 
             return "(" \
@@ -61,30 +78,12 @@ def get_text_python_definition(
                             + text_input \
                             + ")"))
 
-        def get_text_function():
-
-            text_arguments = ",\n" \
-                .join(
-                    [
-                        text_input] \
-                    + list(
-                        map(
-                            get_text_expression,
-                            list_dicts_arguments)))
-
-            return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                + text_name_function \
-                + "(\n" \
-                + m_common_functions.get_text_indented_one_level(text_arguments) \
-                + ")"
-
         return {
+            m_shared.KEY_CATEGORY_FUNCTION: get_text_function,
             m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS: get_text_datastructure_access,
             m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR: get_text_datastructure_constructor} \
-            .get(
-                dict_function \
-                    [m_shared.Object_variable.KEY_TEXT_CATEGORY],
-                get_text_function) \
+            [dict_function \
+                [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
 
     def get_text_expression(
