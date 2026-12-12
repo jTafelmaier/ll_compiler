@@ -1,6 +1,8 @@
 
 
-## UNIFY. A programming language with:
+## .ONE
+
+#### A programming language with:
 - unified syntax
 - simplicity / intuitive readability
 - safety features
@@ -23,4 +25,4 @@ list comprehension filter   [x for x in X if x > 10]             X | filter (isG
 ```
 
 #### Example:
-![alt text](https://github.com/jTafelmaier/ll_compiler/blob/main/documentation/example.png "Example of ll programming language")
+![alt text](https://github.com/jTafelmaier/ll_compiler/blob/main/documentation/example.png "Example of .one programming language")
