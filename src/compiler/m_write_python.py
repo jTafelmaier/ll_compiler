@@ -209,7 +209,8 @@ def get_text_python_definition(
     return {
         m_shared.KEY_CATEGORY_DEFINITION_CLASS: get_text_python_definition_class,
         m_shared.KEY_CATEGORY_DEFINITION_FUNCTION: get_text_python_definition_function} \
-        [dict_definition[m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
+        [dict_definition
+            [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
         ()
 
 def get_text_python_main(
