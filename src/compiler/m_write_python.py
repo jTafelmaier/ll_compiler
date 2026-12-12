@@ -80,33 +80,30 @@ def get_text_python_definition(
     def get_text_expression(
         dict_expression:typing.Dict):
 
-        def get_text_literal(
-            dict_literal:typing.Dict):
+        def get_text_literal():
 
-            return dict_literal \
+            return dict_expression \
                 [m_shared.Literal.KEY_TEXT_VALUE]
 
-        def get_text_memory_read(
-            dict_memory_read:typing.Dict):
+        def get_text_memory_read():
 
             return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                + dict_memory_read \
+                + dict_expression \
                     [m_shared.Memory_read.KEY_TEXT_KEY_MEMORY]
 
-        def get_text_function(
-            dict_function:typing.Dict):
+        def get_text_function():
 
             return "lambda " \
                 + TEXT_VAR_LAMBDA \
                 + ": " \
                 + get_text_function_call(
                         text_input=TEXT_VAR_LAMBDA,
-                        dict_function=dict_function)
+                        dict_function=dict_expression)
 
         text_category = dict_expression \
             [m_shared.Object_variable.KEY_TEXT_CATEGORY]
 
-        # TODO perhaps refactor
+        # TODO perhaps refactor: "get_text_function"
         return {
             m_shared.KEY_CATEGORY_LITERAL: get_text_literal,
             m_shared.KEY_CATEGORY_MEMORY_READ: get_text_memory_read,
@@ -114,7 +111,7 @@ def get_text_python_definition(
             m_shared.KEY_CATEGORY_CLASS_ACCESS: get_text_function,
             m_shared.KEY_CATEGORY_CLASS_CONSTRUCTOR: get_text_function} \
             [text_category] \
-            (dict_expression)
+            ()
 
     def get_text_operations():
 
