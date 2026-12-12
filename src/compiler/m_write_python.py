@@ -217,7 +217,6 @@ def get_text_python_main(
 
     text_python = get_text_python_definition(dict_definition)
 
-    # TODO create template file
     return "\n\n\n\nimport dataclasses\n\nfrom built_in_functions.built_in_functions import *\n\n\n\n\n" \
         + text_python \
         + "\n\n"
