@@ -4,8 +4,8 @@ import json
 import typing
 
 from src.auxiliary import m_common_functions
-from src.compiler import m_read_ll
-from src.compiler import m_write_python
+from src.translator import m_read_ll
+from src.translator import m_write_python
 
 
 

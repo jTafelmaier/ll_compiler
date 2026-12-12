@@ -2,7 +2,7 @@
 
 import os
 
-from src.compiler import compiler_ll_to_python
+from src.translator import translator_ll_to_python
 
 
 
@@ -20,7 +20,7 @@ def main():
             text_ll = file_ll \
                 .read()
 
-        text_python_main = compiler_ll_to_python.get_text_python(text_ll)
+        text_python_main = translator_ll_to_python.get_text_python(text_ll)
 
         with open(PATH_DIRECTORY_OUT + name_file + ".py", "w", encoding="utf-8") as file_python:
             file_python \
