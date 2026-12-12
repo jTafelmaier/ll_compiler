@@ -139,14 +139,6 @@ def nonpython_Split(
         .split(text_separator)
 
 
-def nonpython_Log(
-    text_input:str):
-
-    print(text_input)
-
-    return text_input
-
-
 def nonpython_LogAs(
     item_input:typing.Any,
     function:typing.Callable[[typing.Any], str]):
@@ -154,6 +146,16 @@ def nonpython_LogAs(
     print(function(item_input))
 
     return item_input
+
+
+def nonpython_Log(
+    text_input:str):
+
+    nonpython_LogAs(
+        item_input=text_input,
+        function=nonpython_Unchanged)
+
+    return text_input
 
 
 def nonpython_Map(
