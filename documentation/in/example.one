@@ -7,17 +7,17 @@ START ANY Main
     | Split ", "
     | Filter IsNotEmpty
     | Map Length
-    | Getaverage
+    | GetAverage
     | WriteToConsole
 
     START TEXT IsNotEmpty
         | Length
         | GreaterThan 0
 
-START LIST[INTEGER] Getaverage
+START LIST[INTEGER] GetAverage
     | Length
     + countItems
     | To input
     | Sum
-    | Dividefloat countItems
+    | DivideFloat countItems
 

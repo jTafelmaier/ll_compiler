@@ -12,16 +12,16 @@
 ```
 OPERATION NAME              PYTHON (inconsistent)                NEW LANGUAGE (unified)
 ----------------------------------------------------------------------------------------------------
-binary operators            X + 2                                X | add 2
-unary operators             not X                                X | not
-function calls              function(X)                          X | function
-method calls                X.method()                           X | method
-indexing                    X[0]                                 X | atIndex 0
-slicing                     X[1:]                                X | slice 1
-overwrite                   X[0] = 42                            X | overwriteAt 0 42
-delete                      del X[0]                             X | deleteAt 0
-list comprehension map      [x**2 for x in X]                    X | map square
-list comprehension filter   [x for x in X if x > 10]             X | filter (isGreaterThan 10)
+binary operators            X + 2                                X | Add 2
+unary operators             not X                                X | Not
+function calls              Function(X)                          X | Function
+method calls                X.Method()                           X | Method
+indexing                    X[0]                                 X | AtIndex 0
+slicing                     X[1:]                                X | Slice 1
+overwrite                   X[0] = 42                            X | OverwriteAt 0 42
+delete                      del X[0]                             X | DeleteAt 0
+list comprehension map      [x**2 for x in X]                    X | Map Square
+list comprehension filter   [x for x in X if x > 10]             X | Filter (GreaterThan 10)
 ```
 
 #### Example:
@@ -31,18 +31,18 @@ START ANY Main
     | Split ", "
     | Filter IsNotEmpty
     | Map Length
-    | Getaverage
+    | GetAverage
     | WriteToConsole
 
     START TEXT IsNotEmpty
         | Length
         | GreaterThan 0
 
-START LIST[INTEGER] Getaverage
+START LIST[INTEGER] GetAverage
     | Length
     + countItems
     | To input
     | Sum
-    | Dividefloat countItems
+    | DivideFloat countItems
 ```
 

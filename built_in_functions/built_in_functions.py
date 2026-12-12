@@ -79,7 +79,7 @@ def nonpython_GreaterThan(
         > int_threshold
 
 
-def nonpython_Totext(
+def nonpython_ToText(
     int_input:int):
 
     return str(int_input)
@@ -101,7 +101,7 @@ def nonpython_Minus(
         - int_arg
 
 
-def nonpython_Dividefloat(
+def nonpython_DivideFloat(
     int_input:int,
     int_arg:int):
 
@@ -109,14 +109,14 @@ def nonpython_Dividefloat(
         / int_arg
 
 
-def nonpython_Isalphabetic(
+def nonpython_IsAlphabetic(
     text_input:str):
 
     return text_input \
         .isalpha()
 
 
-def nonpython_Addleft(
+def nonpython_AddLeft(
     text_input:str,
     text_to_add:str):
 
@@ -124,7 +124,7 @@ def nonpython_Addleft(
         + text_input
 
 
-def nonpython_Addright(
+def nonpython_AddRight(
     text_input:str,
     text_to_append:str):
 
@@ -238,7 +238,7 @@ def nonpython_Length(
     return len(list_input)
 
 
-def nonpython_Atindex(
+def nonpython_AtIndex(
     list_input:typing.List,
     index:int):
 

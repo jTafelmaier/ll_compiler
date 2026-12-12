@@ -7,5 +7,5 @@ START LIST[INTEGER] Getaverage
     + countItems
     | To input
     | Sum
-    | Dividefloat countItems
+    | DivideFloat countItems
 
