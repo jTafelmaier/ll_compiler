@@ -25,4 +25,24 @@ list comprehension filter   [x for x in X if x > 10]             X | filter (isG
 ```
 
 #### Example:
-![alt text](https://github.com/jTafelmaier/ll_compiler/blob/main/documentation/example.png "Example of .one programming language")
+```
+START ANY Main
+    | To "Test, Hello, World, "
+    | Split ", "
+    | Filter IsNotEmpty
+    | Map Length
+    | Getaverage
+    | WriteToConsole
+
+    START TEXT IsNotEmpty
+        | Length
+        | GreaterThan 0
+
+START LIST[INTEGER] Getaverage
+    | Length
+    + countItems
+    | To input
+    | Sum
+    | Dividefloat countItems
+```
+
