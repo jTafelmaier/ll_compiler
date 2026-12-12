@@ -139,7 +139,7 @@ def nonpython_Split(
         .split(text_separator)
 
 
-def nonpython_LogAs(
+def nonpython_WriteToConsoleAs(
     item_input:typing.Any,
     function:typing.Callable[[typing.Any], str]):
 
@@ -148,10 +148,10 @@ def nonpython_LogAs(
     return item_input
 
 
-def nonpython_Log(
+def nonpython_WriteToConsole(
     text_input:str):
 
-    nonpython_LogAs(
+    nonpython_WriteToConsoleAs(
         item_input=text_input,
         function=nonpython_Unchanged)
 

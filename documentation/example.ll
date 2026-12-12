@@ -8,7 +8,7 @@ START ANY Main
     | Filter Isalphabetic
     | Map Length
     | Getaverage
-    | Log
+    | WriteToConsole
 
     START LIST[INTEGER] Getaverage
         | Length
