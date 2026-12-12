@@ -34,7 +34,7 @@ def get_text_python_definition(
         list_dicts_arguments = dict_function \
             [m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS]
 
-        if text_category == m_shared.KEY_CATEGORY_CLASS_ACCESS:
+        if text_category == m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS:
             return "(" \
                 + text_input \
                 + ")\n" \
@@ -43,7 +43,7 @@ def get_text_python_definition(
                         + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                         + text_name_function)
 
-        if text_category == m_shared.KEY_CATEGORY_CLASS_CONSTRUCTOR:
+        if text_category == m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR:
             return "(lambda var_constructor: " \
                 + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                 + text_name_function \
@@ -100,12 +100,13 @@ def get_text_python_definition(
                         text_input=TEXT_VAR_LAMBDA,
                         dict_function=dict_expression)
 
+        # TODO perhaps refactor: separate "get_text_function"
         return {
             m_shared.KEY_CATEGORY_LITERAL: get_text_literal,
             m_shared.KEY_CATEGORY_MEMORY_READ: get_text_memory_read,
             m_shared.KEY_CATEGORY_FUNCTION: get_text_function,
-            m_shared.KEY_CATEGORY_CLASS_ACCESS: get_text_function,
-            m_shared.KEY_CATEGORY_CLASS_CONSTRUCTOR: get_text_function} \
+            m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS: get_text_function,
+            m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR: get_text_function} \
             [dict_expression \
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
@@ -164,13 +165,13 @@ def get_text_python_definition(
     def get_text_python_definition_class():
 
         text_name_class = dict_definition \
-            [m_shared.Definition_class.KEY_TEXT_NAME_CLASS]
+            [m_shared.Definition_datastructure.KEY_TEXT_NAME_DATASTRUCTURE]
 
         text_members = "\n" \
             .join(
                 get_list_text_variable_definitions_parsed(
                     dict_definition \
-                        [m_shared.Definition_class.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS]))
+                        [m_shared.Definition_datastructure.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS]))
 
         return "@dataclasses.dataclass()\nclass " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -207,7 +208,7 @@ def get_text_python_definition(
             + m_common_functions.get_text_indented_one_level(text_body)
 
     return {
-        m_shared.KEY_CATEGORY_DEFINITION_CLASS: get_text_python_definition_class,
+        m_shared.KEY_CATEGORY_DEFINITION_DATASTRUCTURE: get_text_python_definition_class,
         m_shared.KEY_CATEGORY_DEFINITION_FUNCTION: get_text_python_definition_function} \
         [dict_definition
             [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \

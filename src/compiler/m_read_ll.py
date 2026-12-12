@@ -14,7 +14,7 @@ def get_dict_data_parsed_ll(
     list_file:typing.List):
 
     KEYWORD_DEFINITION_FUNCTION = "START"
-    KEYWORD_DEFINITION_CLASS = "CLASS"
+    KEYWORD_DEFINITION_DATASTRUCTURE = "DATASTRUCTURE"
     KEYWORD_FUNCTION_CALL = "|"
     KEYWORD_MEMORY_WRITE = "+"
 
@@ -73,10 +73,10 @@ def get_dict_data_parsed_ll(
                         list_tokens[1:]))
 
             if text_name.isupper():
-                text_category = m_shared.KEY_CATEGORY_CLASS_CONSTRUCTOR
+                text_category = m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR
             # TODO change to usual syntax
             elif text_name.startswith("."):
-                text_category = m_shared.KEY_CATEGORY_CLASS_ACCESS
+                text_category = m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS
                 text_name = text_name \
                     [1:]
             else:
@@ -101,7 +101,7 @@ def get_dict_data_parsed_ll(
             [0] \
             [KEY_LIST_TOKENS]
 
-        def get_dict_definition_class():
+        def get_dict_definition_datastructure():
 
             def get_list_tokens_member(
                 dict_member:typing.Dict):
@@ -110,7 +110,7 @@ def get_dict_data_parsed_ll(
                     [KEY_LIST_TOKENS] \
                     [1:]
 
-            text_name_class = list_tokens_first \
+            text_name_datastructure = list_tokens_first \
                 [1]
 
             list_lists_tokens_members = list(
@@ -120,9 +120,9 @@ def get_dict_data_parsed_ll(
                             [1:]))
 
             return {
-                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_CLASS,
-                m_shared.Definition_class.KEY_TEXT_NAME_CLASS: text_name_class,
-                m_shared.Definition_class.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS: list_lists_tokens_members}
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_DATASTRUCTURE,
+                m_shared.Definition_datastructure.KEY_TEXT_NAME_DATASTRUCTURE: text_name_datastructure,
+                m_shared.Definition_datastructure.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS: list_lists_tokens_members}
 
         def get_dict_definition_function():
 
@@ -175,7 +175,7 @@ def get_dict_data_parsed_ll(
                 m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
 
         return {
-            KEYWORD_DEFINITION_CLASS: get_dict_definition_class,
+            KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
             KEYWORD_DEFINITION_FUNCTION: get_dict_definition_function} \
             [list_tokens_first[0]] \
             ()

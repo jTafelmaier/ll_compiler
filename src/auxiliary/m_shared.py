@@ -4,11 +4,11 @@
 
 KEY_CATEGORY_LITERAL = "literal"
 KEY_CATEGORY_FUNCTION = "function"
-KEY_CATEGORY_CLASS_CONSTRUCTOR = "class_constructor"
-KEY_CATEGORY_CLASS_ACCESS = "class_access"
+KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR = "datastructure_constructor"
+KEY_CATEGORY_DATASTRUCTURE_ACCESS = "datastructure_access"
 KEY_CATEGORY_MEMORY_READ = "memory_read"
 KEY_CATEGORY_MEMORY_WRITE = "memory_write"
-KEY_CATEGORY_DEFINITION_CLASS = "definition_class"
+KEY_CATEGORY_DEFINITION_DATASTRUCTURE = "definition_datastructure"
 KEY_CATEGORY_DEFINITION_FUNCTION = "definition_function"
 
 
@@ -17,9 +17,9 @@ class Object_variable:
     KEY_TEXT_CATEGORY = "category"
 
 
-class Definition_class:
+class Definition_datastructure:
 
-    KEY_TEXT_NAME_CLASS = "name_class"
+    KEY_TEXT_NAME_DATASTRUCTURE = "name_datastructure"
     KEY_ARRAY_ARRAYS_TOKENS_MEMBERS = "members"
 
 
