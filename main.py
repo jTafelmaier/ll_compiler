@@ -1,5 +1,7 @@
 
 
+import os
+
 from src.compiler import compiler_ll_to_python
 
 
@@ -7,9 +9,10 @@ from src.compiler import compiler_ll_to_python
 
 def main():
 
-
-    PATH_DIRECTORY_IN = "documentation/in/"
-    PATH_DIRECTORY_OUT = "documentation/out/"
+    # TODO add language feature: expose PATH_DIRECTORY_IN and PATH_DIRECTORY_OUT, but not PATH_DOCUMENTATION
+    PATH_DOCUMENTATION = "documentation/"
+    PATH_DIRECTORY_IN = PATH_DOCUMENTATION + "in/"
+    PATH_DIRECTORY_OUT = PATH_DOCUMENTATION + "out/"
 
     def translate_file(name_file):
 
@@ -23,8 +26,8 @@ def main():
             file_python \
                 .write(text_python_main)
 
-    # TODO repeat for all source files in any subdirectories
-    translate_file("example")
+    for name_file in os.listdir(PATH_DIRECTORY_IN):
+        translate_file(name_file.partition(".")[0])
 
     import documentation.out.example as example
 
