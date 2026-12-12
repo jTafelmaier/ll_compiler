@@ -6,7 +6,7 @@
 - safety features
 - capability of extensive automatic parallelization
 
-## UNIFIED SYNTAX:
+#### UNIFIED SYNTAX:
 ```
 OPERATION NAME              PYTHON (inconsistent)                NEW LANGUAGE (unified)
 ----------------------------------------------------------------------------------------------------
@@ -20,7 +20,7 @@ overwrite                   X[0] = 42                            X | overwriteAt
 delete                      del X[0]                             X | deleteAt 0
 list comprehension map      [x**2 for x in X]                    X | map square
 list comprehension filter   [x for x in X if x > 10]             X | filter (isGreaterThan 10)
+```
 
-
-## Example:
+#### Example:
 ![alt text](https://github.com/jTafelmaier/ll_compiler/blob/main/documentation/example.png "Example of ll programming language")
