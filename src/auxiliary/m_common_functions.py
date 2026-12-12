@@ -204,9 +204,7 @@ def get_item_tokens(
                 [0]
 
             # TODO refactor: create constants
-            # TODO refactor: remove "type"
             return {
-                "type": "terminal",
                 "index_line": index_line,
                 "list_tokens": get_list_tokens_line(pair_line)}
 
