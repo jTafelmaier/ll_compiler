@@ -11,19 +11,14 @@ START ANY Main
     | Getaverage
     | WriteToConsole
 
-    import STATISTICS
-
     START TEXT IsNotEmpty
         | Length
         | GreaterThan 0
 
-    START LIST[INTEGER] Getaverage
-        | Length
-        + countItems
-        | To input
-        | Sum
-        | Dividefloat countItems
-
-START ANY Two
-    | To "Second"
+START LIST[INTEGER] Getaverage
+    | Length
+    + countItems
+    | To input
+    | Sum
+    | Dividefloat countItems
 

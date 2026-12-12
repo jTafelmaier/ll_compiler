@@ -107,7 +107,13 @@ def get_list_data_parsed_ll(
                 m_shared.Memory_write.KEY_TEXT_KEY_MEMORY: text_key_memory}
 
         if isinstance(item_definition, dict):
-            if item_definition[m_common_functions.KEY_LIST_TOKENS][0] == KEYWORD_IMPORT:
+
+            list_tokens = item_definition \
+                [m_common_functions.KEY_LIST_TOKENS]
+
+            if len(list_tokens) == 0:
+                return None
+            elif list_tokens[0] == KEYWORD_IMPORT:
                 return get_dict_parsed_import()
             else:
                 raise Exception("Error: one-line definition that is not an import: line " 
@@ -118,6 +124,7 @@ def get_list_data_parsed_ll(
 
         list_definition = item_definition
 
+        # TODO refactor: as function
         list_tokens_first = list_definition \
             [0] \
             [m_common_functions.KEY_LIST_TOKENS]
@@ -201,5 +208,10 @@ def get_list_data_parsed_ll(
             [list_tokens_first[0]] \
             ()
 
-    return [get_dict_parsed_definition(list_file[4])]
+    return list(
+            filter(
+                lambda x: x is not None,
+                map(
+                    get_dict_parsed_definition,
+                    list_file)))
 
