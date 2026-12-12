@@ -4,6 +4,7 @@
 
 Translator features, in order:
 - importing other files
+- EXPORT / HIDE distinction for definitions
 - built in ll file (auto-generated)?
 - type inference checking for literals
 - type inference checking for expressions using built in functions

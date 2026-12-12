@@ -8,6 +8,7 @@ KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR = "datastructure_constructor"
 KEY_CATEGORY_DATASTRUCTURE_ACCESS = "datastructure_access"
 KEY_CATEGORY_MEMORY_READ = "memory_read"
 KEY_CATEGORY_MEMORY_WRITE = "memory_write"
+KEY_CATEGORY_IMPORT = "import"
 KEY_CATEGORY_DEFINITION_DATASTRUCTURE = "definition_datastructure"
 KEY_CATEGORY_DEFINITION_FUNCTION = "definition_function"
 
@@ -15,6 +16,11 @@ KEY_CATEGORY_DEFINITION_FUNCTION = "definition_function"
 class Object_variable:
 
     KEY_TEXT_CATEGORY = "category"
+
+
+class Import:
+
+    KEY_NAME_MODULE = "name_module"
 
 
 class Definition_datastructure:

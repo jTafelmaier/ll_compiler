@@ -171,6 +171,14 @@ def get_text_python_definition(
                     get_text_variable_definitions,
                     list_lists_tokens_arguments))
 
+    def get_text_python_import():
+
+        text_name_module = dict_definition \
+            [m_shared.Import.KEY_NAME_MODULE]
+
+        return "import " \
+            + text_name_module
+
     def get_text_python_definition_class():
 
         text_name_class = dict_definition \
@@ -217,6 +225,7 @@ def get_text_python_definition(
             + m_common_functions.get_text_indented_one_level(text_body)
 
     return {
+        m_shared.KEY_CATEGORY_IMPORT: get_text_python_import,
         m_shared.KEY_CATEGORY_DEFINITION_DATASTRUCTURE: get_text_python_definition_class,
         m_shared.KEY_CATEGORY_DEFINITION_FUNCTION: get_text_python_definition_function} \
         [dict_definition

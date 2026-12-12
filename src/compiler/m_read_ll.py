@@ -13,6 +13,7 @@ from src.auxiliary import m_shared
 def get_dict_data_parsed_ll(
     list_file:typing.List):
 
+    KEYWORD_IMPORT = "import"
     KEYWORD_DEFINITION_FUNCTION = "START"
     KEYWORD_DEFINITION_DATASTRUCTURE = "DATASTRUCTURE"
     KEYWORD_FUNCTION_CALL = "|"
@@ -101,6 +102,15 @@ def get_dict_data_parsed_ll(
             [0] \
             [KEY_LIST_TOKENS]
 
+        def get_dict_import():
+
+            text_name_module = list_tokens_first \
+                [1]
+
+            return {
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_IMPORT,
+                m_shared.Import.KEY_NAME_MODULE: text_name_module}
+
         def get_dict_definition_datastructure():
 
             def get_list_tokens_member(
@@ -175,6 +185,7 @@ def get_dict_data_parsed_ll(
                 m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
 
         return {
+            KEYWORD_IMPORT: get_dict_import,
             KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
             KEYWORD_DEFINITION_FUNCTION: get_dict_definition_function} \
             [list_tokens_first[0]] \
