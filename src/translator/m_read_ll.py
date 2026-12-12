@@ -10,7 +10,7 @@ from src.auxiliary import m_shared
 
 
 
-def get_dict_data_parsed_ll(
+def get_list_data_parsed_ll(
     list_file:typing.List):
 
     KEYWORD_IMPORT = "import"
@@ -201,5 +201,5 @@ def get_dict_data_parsed_ll(
             [list_tokens_first[0]] \
             ()
 
-    return get_dict_parsed_definition(list_file[4])
+    return [get_dict_parsed_definition(list_file[4])]
 

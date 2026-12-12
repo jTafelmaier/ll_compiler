@@ -30,11 +30,11 @@ def get_text_python(
     #         name_file="ll_tokens.json",
     #         item_json=item_blocks)
 
-    dict_data = m_read_ll.get_dict_data_parsed_ll(item_blocks)
+    list_data = m_read_ll.get_list_data_parsed_ll(item_blocks)
 
     # save_json(
     #         name_file="ll_data.json",
-    #         item_json=dict_data)
+    #         item_json=list_data)
 
-    return m_write_python.get_text_python_main(dict_data)
+    return m_write_python.get_text_python_main(list_data)
 
