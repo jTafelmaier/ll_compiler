@@ -100,17 +100,14 @@ def get_text_python_definition(
                         text_input=TEXT_VAR_LAMBDA,
                         dict_function=dict_expression)
 
-        text_category = dict_expression \
-            [m_shared.Object_variable.KEY_TEXT_CATEGORY]
-
-        # TODO perhaps refactor: "get_text_function"
         return {
             m_shared.KEY_CATEGORY_LITERAL: get_text_literal,
             m_shared.KEY_CATEGORY_MEMORY_READ: get_text_memory_read,
             m_shared.KEY_CATEGORY_FUNCTION: get_text_function,
             m_shared.KEY_CATEGORY_CLASS_ACCESS: get_text_function,
             m_shared.KEY_CATEGORY_CLASS_CONSTRUCTOR: get_text_function} \
-            [text_category] \
+            [dict_expression \
+                [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
 
     def get_text_operations():
