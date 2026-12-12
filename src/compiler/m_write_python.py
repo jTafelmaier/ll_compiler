@@ -25,16 +25,14 @@ def get_text_python_definition(
         text_input:str,
         dict_function:typing.Dict):
 
-        text_category = dict_function \
-            [m_shared.Object_variable.KEY_TEXT_CATEGORY]
-
         text_name_function = dict_function \
             [m_shared.Function_reference.KEY_NAME_FUNCTION]
 
         list_dicts_arguments = dict_function \
             [m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS]
 
-        if text_category == m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS:
+        def get_text_datastructure_access():
+
             return "(" \
                 + text_input \
                 + ")\n" \
@@ -43,7 +41,8 @@ def get_text_python_definition(
                         + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                         + text_name_function)
 
-        if text_category == m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR:
+        def get_text_datastructure_constructor():
+
             return "(lambda var_constructor: " \
                 + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                 + text_name_function \
@@ -62,20 +61,31 @@ def get_text_python_definition(
                             + text_input \
                             + ")"))
 
-        text_arguments = ",\n" \
-            .join(
-                [
-                    text_input] \
-                + list(
-                    map(
-                        get_text_expression,
-                        list_dicts_arguments)))
+        def get_text_function():
 
-        return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-            + text_name_function \
-            + "(\n" \
-            + m_common_functions.get_text_indented_one_level(text_arguments) \
-            + ")"
+            text_arguments = ",\n" \
+                .join(
+                    [
+                        text_input] \
+                    + list(
+                        map(
+                            get_text_expression,
+                            list_dicts_arguments)))
+
+            return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                + text_name_function \
+                + "(\n" \
+                + m_common_functions.get_text_indented_one_level(text_arguments) \
+                + ")"
+
+        return {
+            m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS: get_text_datastructure_access,
+            m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR: get_text_datastructure_constructor} \
+            .get(
+                dict_function \
+                    [m_shared.Object_variable.KEY_TEXT_CATEGORY],
+                get_text_function) \
+            ()
 
     def get_text_expression(
         dict_expression:typing.Dict):
