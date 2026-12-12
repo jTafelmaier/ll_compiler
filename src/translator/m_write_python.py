@@ -201,7 +201,6 @@ def get_text_python_definition(
         text_name_function = dict_definition \
             [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION]
 
-        # TODO refactor: duplicate
         text_body = ",\n" \
             .join(
                 [TEXT_INPUT + ":object"] \
@@ -210,14 +209,10 @@ def get_text_python_definition(
                         dict_definition \
                             [m_shared.Definition_function.KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS])) \
             + "):\n\n" \
-            + "\n\n" \
-                .join(
-                    list(
-                        map(
-                            get_text_python_definition,
-                            dict_definition \
-                                [m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS])) \
-                    + [get_text_operations()])
+            + get_text_python_section(
+                dict_definition \
+                    [m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS]) \
+            + get_text_operations()
 
         return "def " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -231,17 +226,23 @@ def get_text_python_definition(
         m_shared.KEY_CATEGORY_DEFINITION_FUNCTION: get_text_python_definition_function} \
         [dict_definition
             [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
-        ()
+        () \
+        + "\n\n"
 
 
-def get_text_python_main(
+def get_text_python_section(
+    list_dicts_definitions:typing.List[typing.Dict]):
+
+    return "" \
+        .join(
+            map(
+                get_text_python_definition,
+                list_dicts_definitions))
+
+
+def get_text_python_file(
     list_dicts_definitions:typing.List[typing.Dict]):
 
     return "\n\n\n\nimport dataclasses\n\nfrom built_in_functions.built_in_functions import *\n\n\n\n\n" \
-        + "\n\n" \
-            .join(
-                map(
-                    get_text_python_definition,
-                    list_dicts_definitions)) \
-        + "\n\n"
+        + get_text_python_section(list_dicts_definitions)
 

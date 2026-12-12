@@ -36,5 +36,5 @@ def get_text_python(
     #         name_file="ll_data.json",
     #         item_json=list_data)
 
-    return m_write_python.get_text_python_main(list_data)
+    return m_write_python.get_text_python_file(list_data)
 
