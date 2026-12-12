@@ -2,26 +2,37 @@
 
 
 
-Implement, in order:
+Translator features, in order:
 - importing other files
-- built in ll file?
-- type inference for literals
-- type inference for expressions using built in functions
-- type inference for user-defined functions
-- type inference for expressions using user-defined functions
-- some way to specify that multiple arguments must have the same type
-- lazy execution
+- built in ll file (auto-generated)?
+- type inference checking for literals
+- type inference checking for expressions using built in functions
+- type inference checking for user-defined functions
+- type inference checking for expressions using user-defined functions
+- function signature constraints: specify that multiple arguments must have the same type
+- pure - modifying function differentiation (language feature or inferred?)
 - floats, lists, tuples, sets etc.
-- VScode: implement language server for ll
-- VScode: perhaps show argument names when multiple arguments passed
 - perhaps: enums (for class attribute access?)
 - perhaps: namespaces (maybe modules suffice)
-- perhaps: prohibit clashing variable names
-- perhaps: utilities for function signatures
-- pure - modifying function differentiation
-- (automatic parallelization)
+- perhaps: referencing / utilities for function signatures?
+
+
+Execution speed features:
+- lazy execution
+- automatic parallelization
+
+
+Editor support features:
+- language server for ll
+- perhaps prohibit clashing variable names
+- perhaps show argument names when multiple arguments passed
 
 
 Refactor, in order:
 - json structure
+
+
+OTHER IDEAS
+- Refactor equivalency verifyer?
+- Translation hub (ll <=> python / javascript / c, etc.)?
 
