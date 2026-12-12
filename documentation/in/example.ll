@@ -3,10 +3,9 @@
 
 
 START ANY Main
-    | To "Test, Hello, World, , 00"
+    | To "Test, Hello, World, "
     | Split ", "
     | Filter IsNotEmpty
-    | Filter Isalphabetic
     | Map Length
     | Getaverage
     | WriteToConsole
