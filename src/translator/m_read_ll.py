@@ -19,8 +19,6 @@ def get_dict_data_parsed_ll(
     KEYWORD_FUNCTION_CALL = "|"
     KEYWORD_MEMORY_WRITE = "+"
 
-    KEY_LIST_TOKENS = "list_tokens"
-
     def get_dict_parsed_definition(
         list_definition:typing.List):
 
@@ -32,7 +30,7 @@ def get_dict_data_parsed_ll(
             else:
                 return len(
                     item_block \
-                        [KEY_LIST_TOKENS]) \
+                        [m_common_functions.KEY_LIST_TOKENS]) \
                     == 0
 
         def get_dict_parsed_expression(
@@ -100,7 +98,7 @@ def get_dict_data_parsed_ll(
 
         list_tokens_first = list_definition \
             [0] \
-            [KEY_LIST_TOKENS]
+            [m_common_functions.KEY_LIST_TOKENS]
 
         def get_dict_import():
 
@@ -117,7 +115,7 @@ def get_dict_data_parsed_ll(
                 dict_member:typing.Dict):
 
                 return dict_member \
-                    [KEY_LIST_TOKENS] \
+                    [m_common_functions.KEY_LIST_TOKENS] \
                     [1:]
 
             text_name_datastructure = list_tokens_first \
@@ -161,7 +159,7 @@ def get_dict_data_parsed_ll(
             # TODO refactor
             for dict_token in list_dicts_beginning:
                 list_tokens = dict_token \
-                    [KEY_LIST_TOKENS]
+                    [m_common_functions.KEY_LIST_TOKENS]
 
                 (list_lists_tokens_arguments if list_tokens[0] == "-" else list_lists_tokens_operations) \
                     .append(list_tokens)

@@ -5,6 +5,10 @@ import typing
 
 
 
+KEY_INDEX_LINE = "index_line"
+KEY_LIST_TOKENS = "list_tokens"
+
+
 def get_text_indented_one_level(
     text:str):
 
@@ -203,10 +207,9 @@ def get_item_tokens(
             index_line = pair_line \
                 [0]
 
-            # TODO refactor: create constants
             return {
-                "index_line": index_line,
-                "list_tokens": get_list_tokens_line(pair_line)}
+                KEY_INDEX_LINE: index_line,
+                KEY_LIST_TOKENS: get_list_tokens_line(pair_line)}
 
         return list(
                 map(
