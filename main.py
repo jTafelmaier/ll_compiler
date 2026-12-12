@@ -9,7 +9,6 @@ from src.translator import translator_ll_to_python
 
 def main():
 
-    # TODO add language feature: expose PATH_DIRECTORY_IN and PATH_DIRECTORY_OUT, but not PATH_DOCUMENTATION
     PATH_DOCUMENTATION = "documentation/"
     PATH_DIRECTORY_IN = PATH_DOCUMENTATION + "in/"
     PATH_DIRECTORY_OUT = PATH_DOCUMENTATION + "out/"
