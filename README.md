@@ -1,6 +1,6 @@
 
 
-## .ONE
+## ONE
 
 #### A programming language with:
 - unified syntax
@@ -10,7 +10,7 @@
 
 #### Unified syntax:
 ```
-OPERATION NAME                  PYTHON (inconsistent)                NEW LANGUAGE (unified)
+OPERATION NAME                  PYTHON (inconsistent)                ONE (unified)
 ----------------------------------------------------------------------------------------------------
 binary operators                X + 2                                X | Add 2
 unary operators                 not X                                X | Not
