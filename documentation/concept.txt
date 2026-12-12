@@ -2,7 +2,7 @@
 
 
 
-OPERATION NAME              PYTHON                                      NEW LANGUAGE
+OPERATION NAME              PYTHON (inconsistent)                       NEW LANGUAGE (unified)
 ----------------------------------------------------------------------------------------------------
 binary operators            X + 2                                       X | add 2
 unary operators             not X                                       X | not
