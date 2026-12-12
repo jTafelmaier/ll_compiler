@@ -3,12 +3,17 @@
 
 
 START ANY Main
-    | To "Test, Hello, World, 00"
+    | To "Test, Hello, World, , 00"
     | Split ", "
+    | Filter IsNotEmpty
     | Filter Isalphabetic
     | Map Length
     | Getaverage
     | WriteToConsole
+
+    START TEXT IsNotEmpty
+        | Length
+        | GreaterThan 0
 
     START LIST[INTEGER] Getaverage
         | Length

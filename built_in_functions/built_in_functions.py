@@ -39,6 +39,46 @@ def nonpython_If(
         return function_else(item_input)
 
 
+def nonpython_And(
+    bool_input:bool,
+    bool_arg:bool):
+
+    return bool_input \
+        and bool_arg
+
+
+def nonpython_Or(
+    bool_input:bool,
+    bool_arg:bool):
+
+    return bool_input \
+        or bool_arg
+
+
+def nonpython_Equals(
+    int_input:int,
+    int_arg:int):
+
+    return int_input \
+        == int_arg
+
+
+def nonpython_SmallerThan(
+    int_input:int,
+    int_threshold:int):
+
+    return int_input \
+        < int_threshold
+
+
+def nonpython_GreaterThan(
+    int_input:int,
+    int_threshold:int):
+
+    return int_input \
+        > int_threshold
+
+
 def nonpython_Totext(
     int_input:int):
 
@@ -204,12 +244,4 @@ def nonpython_Atindex(
 
     return list_input \
         [index]
-
-
-def nonpython_Equals(
-    int_input:int,
-    int_arg:int):
-
-    return int_input \
-        == int_arg
 
