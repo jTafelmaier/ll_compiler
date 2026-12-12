@@ -20,7 +20,7 @@ def get_dict_data_parsed_ll(
     KEYWORD_MEMORY_WRITE = "+"
 
     def get_dict_parsed_definition(
-        list_definition:typing.List):
+        item_definition:typing.Union[typing.Dict, typing.List]):
 
         def is_empty_block(
             item_block:typing.Union[typing.Dict, typing.List]):
@@ -32,6 +32,16 @@ def get_dict_data_parsed_ll(
                     item_block \
                         [m_common_functions.KEY_LIST_TOKENS]) \
                     == 0
+
+        def get_dict_parsed_import():
+
+            text_name_module = item_definition \
+                [m_common_functions.KEY_LIST_TOKENS] \
+                [1]
+
+            return {
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_IMPORT,
+                m_shared.Import.KEY_NAME_MODULE: text_name_module}
 
         def get_dict_parsed_expression(
             token:typing.Union[str, typing.List]):
@@ -96,18 +106,21 @@ def get_dict_data_parsed_ll(
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_WRITE,
                 m_shared.Memory_write.KEY_TEXT_KEY_MEMORY: text_key_memory}
 
+        if isinstance(item_definition, dict):
+            if item_definition[m_common_functions.KEY_LIST_TOKENS][0] == KEYWORD_IMPORT:
+                return get_dict_parsed_import()
+            else:
+                raise Exception("Error: one-line definition that is not an import: line " 
+                    + str(
+                        item_definition
+                            [m_common_functions.KEY_INDEX_LINE]
+                        + 1))
+
+        list_definition = item_definition
+
         list_tokens_first = list_definition \
             [0] \
             [m_common_functions.KEY_LIST_TOKENS]
-
-        def get_dict_import():
-
-            text_name_module = list_tokens_first \
-                [1]
-
-            return {
-                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_IMPORT,
-                m_shared.Import.KEY_NAME_MODULE: text_name_module}
 
         def get_dict_definition_datastructure():
 
@@ -148,7 +161,7 @@ def get_dict_data_parsed_ll(
 
             list_dicts_beginning, \
             _, \
-            list_lists_inner_definitions = m_common_functions.get_tuple_partitions_list(
+            list_items_inner_definitions = m_common_functions.get_tuple_partitions_list(
                     list_items=list_definition \
                         [1:],
                     function_separate=is_empty_block)
@@ -172,7 +185,7 @@ def get_dict_data_parsed_ll(
             list_dicts_parsed_inner_definitions = list(
                     map(
                         get_dict_parsed_definition,
-                        list_lists_inner_definitions \
+                        list_items_inner_definitions \
                             [::2]))
 
             return {
@@ -183,7 +196,6 @@ def get_dict_data_parsed_ll(
                 m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
 
         return {
-            KEYWORD_IMPORT: get_dict_import,
             KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
             KEYWORD_DEFINITION_FUNCTION: get_dict_definition_function} \
             [list_tokens_first[0]] \

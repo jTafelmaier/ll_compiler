@@ -11,6 +11,8 @@ START ANY Main
     | Getaverage
     | WriteToConsole
 
+    import STATISTICS
+
     START TEXT IsNotEmpty
         | Length
         | GreaterThan 0
