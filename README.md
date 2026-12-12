@@ -1,12 +1,12 @@
 
 
-## A programming language with:
+## UNIFY. A programming language with:
 - unified syntax
 - simplicity / intuitive readability
 - safety features
 - capability of extensive automatic parallelization
 
-#### UNIFIED SYNTAX:
+#### Unified syntax:
 ```
 OPERATION NAME              PYTHON (inconsistent)                NEW LANGUAGE (unified)
 ----------------------------------------------------------------------------------------------------
